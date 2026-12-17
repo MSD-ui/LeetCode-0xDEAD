@@ -1,0 +1,22 @@
+class Solution {
+private:
+    int helper(int idx,int currSum,int sum,int target,vector<int>&nums)
+    {
+        if(idx==-1)
+        {
+            if((currSum-sum)==target) return 1;
+            else return 0;
+        }
+        int take=helper(idx-1,currSum+nums[idx],sum-nums[idx],target,nums);
+        int notTake=helper(idx-1,currSum,sum,target,nums);
+
+        return take+notTake;
+    }
+public:
+    int findTargetSumWays(vector<int>& nums, int target) {
+        int n=nums.size();
+        int sum=0;
+        for(int ele:nums) sum+=ele;
+        return helper(n-1,0,sum,target,nums);
+    }
+};
